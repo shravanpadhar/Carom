@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "strikerzero"
+version = "0.1.0"
+description = "Carrom physics, rules and Gymnasium environment for the StrikerZero RL agent"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24", "gymnasium>=0.29"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+train = ["stable-baselines3>=2.3", "pandas"]
+fast = ["numba>=0.58"]
+gif = ["pillow>=10"]
+
+[tool.setuptools]
+packages = ["strikerzero"]
+
+[tool.setuptools.package-data]
+strikerzero = ["constants.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: longer tests (still CI-safe)"]

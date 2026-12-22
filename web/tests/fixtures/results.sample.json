@@ -1,0 +1,274 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-22T01:02:17.262467+00:00",
+ "is_placeholder": false,
+ "training": {
+  "algorithm": "PPO",
+  "total_shots": 3072,
+  "seeds": [
+   0,
+   1
+  ],
+  "wall_clock_hours": 0.0,
+  "hardware": "Kaggle CPU (4 cores)",
+  "hyperparameters": {
+   "n_envs": 2,
+   "n_steps": 128,
+   "batch_size": 64,
+   "n_epochs": 1,
+   "lr": 0.0003,
+   "ent_coef": 0.005,
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "clip_range": 0.2,
+   "policy": "MLP [128,128] tanh, separate actor/critic",
+   "lr_schedule": "linear to 0",
+   "vecnormalize": "observations only"
+  },
+  "curriculum": [
+   {
+    "stage": "S0",
+    "name": "Pocket practice",
+    "promotion_rule": "Pockets a coin in > 40% of shots (rolling 500 boards)",
+    "shots": 1536
+   },
+   {
+    "stage": "S1",
+    "name": "Scattered board",
+    "promotion_rule": "Win rate vs Random > 80% (rolling 500 boards)",
+    "shots": 1536
+   },
+   {
+    "stage": "S2",
+    "name": "Full break",
+    "promotion_rule": "Win rate vs Greedy-weak > 50% (rolling 500 boards)",
+    "shots": 1536
+   },
+   {
+    "stage": "S3",
+    "name": "Self-play",
+    "promotion_rule": "Runs until the shot budget ends",
+    "shots": 1536
+   }
+  ]
+ },
+ "curves": {
+  "steps": [
+   512,
+   1024,
+   1536
+  ],
+  "win_rate_vs_greedy": {
+   "mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "low": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "high": [
+    0.3244156195108769,
+    0.3244156195108769,
+    0.3244156195108769
+   ]
+  },
+  "foul_rate": [
+   0.004310344827586207,
+   0.0,
+   0.0
+  ],
+  "coins_per_turn": [
+   0.06818181818181818,
+   0.060714285714285714,
+   0.05223880597014925
+  ],
+  "elo": [
+   {
+    "id": "random",
+    "elo": 1000.0
+   },
+   {
+    "id": "greedy_k8",
+    "elo": 1252.1
+   },
+   {
+    "id": "greedy_k32",
+    "elo": 1343.9
+   },
+   {
+    "id": "rookie",
+    "elo": 1000.0
+   },
+   {
+    "id": "club",
+    "elo": 1010.8
+   },
+   {
+    "id": "cand0",
+    "elo": 978.2
+   },
+   {
+    "id": "cand1",
+    "elo": 1042.9
+   },
+   {
+    "id": "cand2",
+    "elo": 1000.0
+   },
+   {
+    "id": "cand3",
+    "elo": 1010.8
+   }
+  ],
+  "boards_per_point": 8,
+  "opponent": "greedy_k32"
+ },
+ "panel": [
+  {
+   "agent": "champion",
+   "opponent": "random",
+   "boards": 6,
+   "win": 0.0,
+   "loss": 0.0,
+   "draw": 1.0,
+   "win_ci95": [
+    0.0,
+    0.3903430336530645
+   ]
+  },
+  {
+   "agent": "champion",
+   "opponent": "greedy_k8",
+   "boards": 6,
+   "win": 0.0,
+   "loss": 0.5,
+   "draw": 0.5,
+   "win_ci95": [
+    0.0,
+    0.3903430336530645
+   ]
+  },
+  {
+   "agent": "champion",
+   "opponent": "greedy_k32",
+   "boards": 6,
+   "win": 0.0,
+   "loss": 1.0,
+   "draw": 0.0,
+   "win_ci95": [
+    0.0,
+    0.3903430336530645
+   ]
+  },
+  {
+   "agent": "champion",
+   "opponent": "rookie",
+   "boards": 6,
+   "win": 0.0,
+   "loss": 0.0,
+   "draw": 1.0,
+   "win_ci95": [
+    0.0,
+    0.3903430336530645
+   ]
+  },
+  {
+   "agent": "champion",
+   "opponent": "club",
+   "boards": 6,
+   "win": 0.0,
+   "loss": 0.0,
+   "draw": 1.0,
+   "win_ci95": [
+    0.0,
+    0.3903430336530645
+   ]
+  },
+  {
+   "agent": "club",
+   "opponent": "greedy_k32",
+   "boards": 6,
+   "win": 0.0,
+   "loss": 0.6666666666666666,
+   "draw": 0.3333333333333333,
+   "win_ci95": [
+    0.0,
+    0.3903430336530645
+   ]
+  },
+  {
+   "agent": "rookie",
+   "opponent": "greedy_k32",
+   "boards": 6,
+   "win": 0.0,
+   "loss": 0.6666666666666666,
+   "draw": 0.3333333333333333,
+   "win_ci95": [
+    0.0,
+    0.3903430336530645
+   ]
+  }
+ ],
+ "ablations": [
+  {
+   "variant": "main_run_at_same_budget",
+   "shots": 512,
+   "seeds": 1,
+   "win_vs_greedy": 0.0,
+   "win_ci95": [
+    0.0,
+    0.3903430336530645
+   ],
+   "note": "Main run (seed 0) checkpoint at the same reduced budget, for a fair comparison"
+  },
+  {
+   "variant": "no_shaping",
+   "shots": 512,
+   "seeds": 1,
+   "win_vs_greedy": 0.16666666666666666,
+   "win_ci95": [
+    0.03005258587173032,
+    0.563509436563646
+   ],
+   "note": "Only the win/lose reward"
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "rookie",
+   "shots": 512,
+   "elo": 1000.0,
+   "run": "seed0_none"
+  },
+  {
+   "id": "club",
+   "shots": 512,
+   "elo": 1010.8,
+   "run": "seed0_none"
+  },
+  {
+   "id": "champion",
+   "shots": 1024,
+   "elo": 1042.9,
+   "run": "seed0_none"
+  }
+ ],
+ "speed": {
+  "shots_per_second": {
+   "python": 27.0,
+   "numba": 3617.1
+  },
+  "hardware": "Kaggle CPU (4 cores)"
+ },
+ "protocol": {
+  "boards_per_matchup": 6,
+  "elo_boards_per_pair": 4,
+  "deterministic_actions": true,
+  "execution_noise": true,
+  "shaping": false,
+  "ci": "Wilson 95%"
+ }
+}

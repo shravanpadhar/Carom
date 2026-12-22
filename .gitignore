@@ -1,0 +1,23 @@
+# secrets
+.env
+.env.*
+!.env.example
+# node
+node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+sim/build/
+# training outputs
+artifacts/incoming/*
+!artifacts/incoming/.gitkeep
+runs/
+*.zip
+# misc
+.DS_Store
+.vercel
