@@ -3,7 +3,7 @@
 <!-- Replace with the hero GIF after ingest: web/public/media/hero.gif -->
 ![StrikerZero board](web/public/og-image.png)
 
-**Live demo:** _add the Vercel URL here after the first deploy_
+**Live demo:** [carom-iota.vercel.app](https://carom-iota.vercel.app/)
 
 ## In 30 seconds
 
