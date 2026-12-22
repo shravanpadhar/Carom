@@ -18,6 +18,17 @@ Short notes on design decisions and why. Newest at the bottom.
 - **`--max-hours`** in `train.py`: Kaggle discards the outputs of a commit that hits the 12 h limit, so training stops cleanly at 11 h with a checkpoint and resumes in the next version.
 - **Training curve CI band**: pooled Wilson 95% CI over all boards from the 3 seeds at each checkpoint (mean line = mean of per-seed win rates).
 
+## Phases 7–11 (web app and API, 2026-12-22)
+- **Canvas 2D board** with a static offscreen layer (wood, lines, pockets) and DPR scaling; coins redrawn per frame. No WebGL needed.
+- **Recharts only on /lab** (separate `charts` chunk, ~160 KB gzip) so Home and Play stay light (~28 KB gzip shared JS).
+- **Greedy bot fallback**: when the trained models aren't published yet, Play offers the Greedy bot and says so plainly; the Home hero shows Greedy vs Greedy with an honest caption.
+- **The human shoots without noise; the AI shoots with training noise**, so the browser AI plays exactly like it was evaluated.
+- **Results reach the API as a generated TS module** (`api/_lib/results.generated.ts`, written by `scripts/gen-results-module.mjs` before dev/build/test) instead of a runtime JSON import, which is fragile in Vercel Functions.
+- **Dev API middleware** in `vite.config.ts` serves `api/*.ts` during `npm run dev` and loads `.env.local` server-side only.
+- **LLM chain** Gemini (OpenAI-compatible endpoint) → Groq → template, 8 s timeouts, LRU cache, per-IP (10/min, 60/day) and global daily caps, and a check that rejects replies containing digits not in the facts.
+- **E2E** runs Playwright against `vite preview`; locally `PW_CHANNEL=chrome npm run e2e` uses the installed Chrome instead of downloading browsers.
+- **OG image** drawn by `tools/make_og_image.py` (opening layout, no metrics).
+
 ## Pending (owner runs)
 - Notebook 01 output (shots/s on Kaggle, bot results): _paste here_.
 - Lighthouse scores: _Phase 11, recorded after the Vercel preview exists_.

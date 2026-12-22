@@ -1,5 +1,6 @@
-/// <reference types="vitest" />
-import { defineConfig, type Plugin, type ViteDevServer } from 'vite';
+
+import { defineConfig } from 'vitest/config';
+import { loadEnv, type Plugin, type ViteDevServer } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
@@ -11,6 +12,8 @@ function devApi(): Plugin {
     name: 'strikerzero-dev-api',
     apply: 'serve',
     configureServer(server: ViteDevServer) {
+      // Server-side only: give the dev API functions the keys from .env.local (never sent to the browser).
+      Object.assign(process.env, { ...loadEnv(server.config.mode, server.config.root, ''), ...process.env });
       server.middlewares.use(async (req, res, next) => {
         if (!req.url?.startsWith('/api/')) return next();
         const name = req.url.slice(5).split('?')[0];
@@ -50,9 +53,10 @@ export default defineConfig({
   plugins: [react(), devApi()],
   build: {
     target: 'es2020',
+    chunkSizeWarningLimit: 600, // recharts, loaded only on /lab
     rollupOptions: {
       output: {
-        manualChunks: { charts: ['recharts'], motion: ['motion'] },
+        manualChunks: { charts: ['recharts'] },
       },
     },
   },

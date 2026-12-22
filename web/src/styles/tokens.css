@@ -1,0 +1,43 @@
+/* Design tokens: "Club table at night" (PROJECT_END_TO_END.md section 9). */
+:root {
+  --bg: #0e1311;
+  --surface: #161d1a;
+  --surface-2: #1e2723;
+  --border: #2a3530;
+  --text: #ece7dc;
+  --text-muted: #a3aca6;
+  --board: #e8d2a6;
+  --board-frame: #6b3f1f;
+  --board-lines: #8a2e2a;
+  --coin-white: #f4eedf;
+  --coin-white-ring: #cfc6b2;
+  --coin-black: #1d1b18;
+  --coin-black-ring: #4a463f;
+  --queen: #c62f45;
+  --striker: #e9e4d7;
+  --striker-ring: #c9962e;
+  --accent: #e0a43a;
+  --ai: #3fb8a8;
+  --human: #e0a43a;
+  --danger: #e5604e;
+  --success: #6cc38a;
+
+  /* rgb triplets for Tailwind alpha support */
+  --bg-rgb: 14 19 17;
+  --surface-rgb: 22 29 26;
+  --surface-2-rgb: 30 39 35;
+  --border-rgb: 42 53 48;
+  --text-rgb: 236 231 220;
+  --text-muted-rgb: 163 172 166;
+  --accent-rgb: 224 164 58;
+  --ai-rgb: 63 184 168;
+  --human-rgb: 224 164 58;
+  --danger-rgb: 229 96 78;
+  --success-rgb: 108 195 138;
+  --board-rgb: 232 210 166;
+  --queen-rgb: 198 47 69;
+
+  --radius-ctl: 6px;
+  --radius-card: 12px;
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}

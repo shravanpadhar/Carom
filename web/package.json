@@ -14,13 +14,15 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "predev": "node scripts/gen-results-module.mjs",
+    "prebuild": "node scripts/gen-results-module.mjs",
+    "pretest": "node scripts/gen-results-module.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.1.0",
     "@fontsource/ibm-plex-sans": "^5.1.0",
     "@fontsource/jetbrains-mono": "^5.1.0",
-    "motion": "^11.15.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.0",
@@ -46,6 +48,6 @@
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.18.2",
     "vite": "^6.0.5",
-    "vitest": "^2.1.8"
+    "vitest": "^3.2.7"
   }
 }
