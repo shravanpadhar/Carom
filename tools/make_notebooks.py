@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-REPO = "https://github.com/YOUR_GITHUB_USER/strikerzero"  # owner: replace YOUR_GITHUB_USER once the repo exists
+REPO = "https://github.com/shravanpadhar/Carom"
 
 
 def nb(cells):

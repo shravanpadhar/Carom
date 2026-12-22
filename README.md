@@ -58,8 +58,8 @@ Kaggle notebook (free CPU)                      Visitor's browser
 
 Nothing heavy runs on your own computer. All training runs on Kaggle's free CPUs.
 
-1. Push this repo to GitHub and replace `YOUR_GITHUB_USER` in `tools/make_notebooks.py`, then run
-   `python tools/make_notebooks.py` to refresh the notebooks.
+1. The notebooks install the code from this repo (`REPO` in `tools/make_notebooks.py`; run
+   `python tools/make_notebooks.py` after changing it).
 2. On Kaggle, import `notebooks/01_sanity_check.ipynb` and run it (about 10 minutes). It runs the
    tests and prints simulation speed and bot results.
 3. Import `notebooks/02_train_selfplay.ipynb`. Set `SEED` and `ABLATION` in the settings cell and

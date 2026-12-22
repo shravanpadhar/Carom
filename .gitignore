@@ -19,5 +19,6 @@ artifacts/incoming/*
 runs/
 *.zip
 # misc
+/PROJECT_END_TO_END.md
 .DS_Store
 .vercel

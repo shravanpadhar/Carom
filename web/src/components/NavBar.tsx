@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 
-export const GITHUB_URL = 'https://github.com/YOUR_GITHUB_USER/strikerzero';
+export const GITHUB_URL = 'https://github.com/shravanpadhar/Carom';
 
 const links = [
   { to: '/play', label: 'Play' },
