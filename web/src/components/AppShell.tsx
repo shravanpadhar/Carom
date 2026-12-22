@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { NavBar, GITHUB_URL } from './NavBar';
 import { useOnline } from '../lib/hooks';
 
-export const AUTHOR = 'YOUR NAME';
-export const LINKEDIN_URL = 'https://www.linkedin.com/in/YOUR_PROFILE';
+export const AUTHOR = 'Shravan Padhar';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/shravanpadhar/';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const online = useOnline();
